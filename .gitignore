@@ -1,0 +1,64 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.out
+
+# Test binary
+*.test
+
+
+# Dependency directories (optional)
+#vendor/
+
+# Go workspace
+go.work
+go.work.sum
+
+# Environment variables
+.env
+#.env.*
+
+storage
+
+
+
+
+
+
+
+# Test coverage
+*.coverprofile
+coverage.out
+
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+
+# Build output
+bin/
+dist/
+
+# Generated files
+*.generated.go
+
+
+
+
+
