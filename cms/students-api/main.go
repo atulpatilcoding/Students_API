@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/atulpatilcoding/Students_API/internal/config"
+	"github.com/atulpatilcoding/Students_API/internal/http/handlers/student"
 )
 
 func main() {
@@ -27,10 +28,7 @@ func main() {
 
 	router := http.NewServeMux()
 
-	router.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusOK)
-		w.Write([]byte("Hello, World!"))
-	})
+	router.HandleFunc("GET /api/students", student.New())
 
 	//Setup server
 
