@@ -26,7 +26,7 @@ func main() {
 
 	//Database setup
 
-	_, err := sqlite.New(cfg)
+	storage, err := sqlite.New(cfg)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -36,7 +36,7 @@ func main() {
 
 	router := http.NewServeMux()
 
-	router.HandleFunc("GET /api/students", student.New())
+	router.HandleFunc("GET /api/students", student.New(storage))
 
 	//Setup server
 
