@@ -14,6 +14,7 @@ import (
 
 	"github.com/atulpatilcoding/Students_API/internal/config"
 	"github.com/atulpatilcoding/Students_API/internal/http/handlers/student"
+	"github.com/atulpatilcoding/Students_API/internal/storage/sqlite"
 )
 
 func main() {
@@ -24,6 +25,13 @@ func main() {
 	cfg := config.MustLoad()
 
 	//Database setup
+
+	_, err := sqlite.New(cfg)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	slog.Info("Storage Initialized", slog.String("env", cfg.Env), slog.String("version", "1.1.1"))
 	//Setup router
 
 	router := http.NewServeMux()
@@ -57,7 +65,7 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 
-	err := server.Shutdown(ctx)
+	err = server.Shutdown(ctx)
 	if err != nil {
 		slog.Error("failed to shutdown server:", slog.String("error", err.Error()))
 	}
