@@ -37,6 +37,7 @@ func main() {
 	router := http.NewServeMux()
 
 	router.HandleFunc("GET /api/students", student.New(storage))
+	router.HandleFunc("GET /api/student/{id}",student.GetById(storage))
 
 	//Setup server
 

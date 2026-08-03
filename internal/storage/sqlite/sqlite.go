@@ -2,8 +2,10 @@ package sqlite
 
 import (
 	"database/sql"
+	"fmt"
 
 	"github.com/atulpatilcoding/Students_API/internal/config"
+	"github.com/atulpatilcoding/Students_API/internal/types"
 	_ "github.com/mattn/go-sqlite3"
 )
 
@@ -51,4 +53,23 @@ func (s *Sqlite) CreateStudent(name string, email string, age int) (int64, error
 	}
 
 	return lastId, nil
+}
+
+func (s *Sqlite) GetStudentById(id int64) (types.Student, error) {
+	stmt, err := s.Db.Prepare("SELECT id, name, email, age FROM students WHERE id = ? limit 1")
+	if err != nil {
+		return types.Student{}, err
+	}
+	defer stmt.Close()
+
+	var student types.Student
+	err = stmt.QueryRow(id).Scan(&student.ID, &student.Name, &student.Email, &student.Age)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return types.Student{}, fmt.Errorf("no Student found with id %s", fmt.Sprint(id))
+		}
+		return types.Student{}, fmt.Errorf("Query Error: %W", err)
+	}
+
+	return student, nil
 }
